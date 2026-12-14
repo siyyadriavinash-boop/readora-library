@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Readora Library</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#" aria-label="Readora home">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v16H6.5A2.5 2.5 0 0 0 4 21.5v-16Zm16 0A2.5 2.5 0 0 0 17.5 3H13v16h4.5a2.5 2.5 0 0 1 2.5 2.5v-16Z"/></svg>
+      </span>
+      <span>Readora</span>
+    </a>
+
+    <nav class="nav">
+      <a class="nav-item active" href="#" data-view="Discover">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="m15.5 8.5-2.1 4.9-4.9 2.1 2.1-4.9 4.9-2.1Z"/></svg>
+        Discover
+      </a>
+      <a class="nav-item" href="#" data-view="My books">
+        <svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v16H6.5A2.5 2.5 0 0 0 4 21.5v-16Zm16 0A2.5 2.5 0 0 0 17.5 3H13v16h4.5a2.5 2.5 0 0 1 2.5 2.5v-16Z"/></svg>
+        My books
+      </a>
+      <a class="nav-item" href="#" data-view="Favorites">
+        <svg viewBox="0 0 24 24"><path d="M12 20.5s-7-4.35-7-10A4.5 4.5 0 0 1 12 7.5a4.5 4.5 0 0 1 7 3c0 5.65-7 10-7 10Z"/></svg>
+        Favorites
+      </a>
+    </nav>
+
+    <div class="sidebar-section">
+      <p>Library</p>
+      <a class="nav-item" href="#"><span class="nav-dot blue"></span>Fiction</a>
+      <a class="nav-item" href="#"><span class="nav-dot coral"></span>Non-fiction</a>
+      <a class="nav-item" href="#"><span class="nav-dot gold"></span>Science</a>
+      <a class="nav-item" href="#"><span class="nav-dot green"></span>History</a>
+    </div>
+
+    <div class="sidebar-footer">
+      <button class="profile" type="button">
+        <span class="avatar">AM</span>
+        <span><strong>Alex Morgan</strong><small>Student</small></span>
+        <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="mobile-menu" type="button" aria-label="Open menu">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <label class="search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+        <input id="searchInput" type="search" placeholder="Search by title, author or ISBN">
+        <kbd>⌘ K</kbd>
+      </label>
+      <button class="icon-button" type="button" aria-label="Notifications">
+        <svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></svg>
+        <span class="notice-dot"></span>
+      </button>
+    </header>
+
+    <section class="content">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">Editor's pick</span>
+          <h1>The Secret History</h1>
+          <p>Donna Tartt</p>
+          <button class="primary" type="button" data-featured>Explore book <span>→</span></button>
+        </div>
+        <div class="hero-art">
+          <div class="hero-sun"></div>
+          <div class="hero-cover">
+            <span>THE</span>
+            <strong>SECRET<br>HISTORY</strong>
+            <small>DONNA TARTT</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-heading">
+        <div>
+          <h2 id="sectionTitle">Popular this week</h2>
+          <p id="sectionSubtitle">The most borrowed books in your library</p>
+        </div>
+        <div class="heading-actions">
+          <button class="filter-button" type="button" id="filterButton">
+            <svg viewBox="0 0 24 24"><path d="M4 7h16M7 12h10M10 17h4"/></svg>
+            Filter
+          </button>
+          <button class="text-button" type="button" id="viewAll">View all <span>→</span></button>
+        </div>
+      </div>
+
+      <div class="chips" id="chips">
+        <button class="chip active" data-category="All">All</button>
+        <button class="chip" data-category="Fiction">Fiction</button>
+        <button class="chip" data-category="Mystery">Mystery</button>
+        <button class="chip" data-category="Science">Science</button>
+        <button class="chip" data-category="History">History</button>
+        <button class="chip" data-category="Biography">Biography</button>
+      </div>
+
+      <div class="book-grid" id="bookGrid"></div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <article class="book-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" type="button" aria-label="Close">×</button>
+      <div class="modal-cover" id="modalCover"></div>
+      <div class="modal-info">
+        <span class="modal-category" id="modalCategory"></span>
+        <h2 id="modalTitle"></h2>
+        <p class="modal-author" id="modalAuthor"></p>
+        <div class="rating" id="modalRating"></div>
+        <p class="modal-description" id="modalDescription"></p>
+        <div class="availability"><span></span><strong id="modalCopies"></strong></div>
+        <button class="borrow-button" id="borrowButton" type="button">Borrow book</button>
+      </div>
+    </article>
+  </div>
+
+  <div class="toast" id="toast">Added to your reading list</div>
+  <script src="app.js"></script>
+</body>
+</html>
